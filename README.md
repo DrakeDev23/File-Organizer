@@ -43,7 +43,7 @@ Installation and Usage
 
 Clone the repository and navigate into it:
 
-git clone https://github.com/YOUR_USERNAME/file-organizer.git
+git clone https://github.com/DrakeDev23/File-Organizer.git
 cd file-organizer
 
 Run the script in the current directory:
