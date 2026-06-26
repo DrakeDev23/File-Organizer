@@ -1,73 +1,63 @@
-# File Organizer (Python)
+```text
+  ___  ____   ____    _    _   _ ___ ______ _____ ____
+ / _ \|  _ \ / ___|  / \  | \ | |_ _|__  /| ____|  _ \
+| | | | |_) | |  _  / _ \ |  \| || |  / / |  _| | |_) |
+| |_| |  _ <| |_| |/ ___ \| |\  || | / /_ | |___|  _ <
+ \___/|_| \_\\____/_/   \_\_| \_|___/____|_____|_| \_\
+                                                     -Drake
+```
 
-A simple and efficient Python script that automatically organizes files in a folder into categorized subfolders such as Pictures, Videos, Documents, Code, Archives, and more.
+# File Organizer
 
----
+A small Python script that tidies a messy folder by moving files into helpful
+folders like `Pictures`, `Documents`, `Videos`, `Music`, `Archives`, `Code`,
+`Executables`, `Fonts`, and `Others`.
 
-## Features
+## Quick Start
 
-- Automatically sorts files by type
-- Smart categorization (images, videos, code, etc.)
-- Dry-run mode to preview changes before applying
-- Handles duplicate filenames safely
-- Lightweight and fast
-- Works on Linux, Windows, and macOS
-
----
-
-## Categories
-
-Files are sorted into the following folders:
-
-- Pictures
-- Videos
-- Music
-- Documents
-- Archives
-- Code
-- Executables
-- Fonts
-- Others
-
----
-
-## Requirements
-
-- Python 3.x installed
-
-Check your Python version:
+Run this in your terminal from the project folder:
 
 ```bash
-python --version
-Installation and Usage
+cd /path/to/FileOrganizer
+```
 
-Clone the repository and navigate into it:
+Preview what would happen:
 
-git clone https://github.com/DrakeDev23/File-Organizer.git
-cd file-organizer
-
-Run the script in the current directory:
-
+```bash
 python organizer.py
+```
 
-Run the script on a specific folder:
+By default, this previews your `Downloads` folder and does not move anything.
+If the preview looks good, the script will ask if you want to move the files.
 
-python organizer.py /path/to/folder
+Organize a specific folder:
 
-Example:
+```bash
+python organizer.py ~/Desktop
+```
 
-python organizer.py ~/Downloads
+Move files immediately:
 
-Preview changes without moving files (dry run):
+```bash
+python organizer.py ~/Downloads --apply
+```
 
+Only preview, never move:
+
+```bash
 python organizer.py ~/Downloads --dry-run
+```
 
-Optional (Linux): make the script executable:
+## Notes
 
-chmod +x organizer.py
-./organizer.py ~/Downloads
+- Existing files are not overwritten. If a name already exists, the moved file
+  gets a number added to it.
+- Hidden files and folders are skipped.
+- The script uses only Python's standard library, so there is nothing to
+  install.
 
-Notes
-Hidden files are ignored
-Subfolders are skipped
-Duplicate filenames are automatically renamed
+## Help
+
+```bash
+python organizer.py --help
+```
