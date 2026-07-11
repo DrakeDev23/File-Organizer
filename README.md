@@ -85,6 +85,42 @@ Only preview, never move:
 python organizer.py ~/Downloads --dry-run
 ```
 
+Run via the shell wrapper
+
+Alternatively, make the included shell wrapper executable and run it directly:
+
+```bash
+make enable            # make the wrapper executable
+./organizer            # preview (defaults to Downloads)
+./organizer ~/Desktop  # organize a specific folder
+./organizer --apply    # move files immediately
+```
+
+Run with Docker
+
+```bash
+docker build -t file-organizer:latest .
+docker run --rm -v "$HOME":/home/user -v /etc/localtime:/etc/localtime:ro file-organizer:latest --dry-run
+docker run --rm -v "$HOME":/home/user -v /etc/localtime:/etc/localtime:ro file-organizer:latest --apply
+```
+
+One-line install
+
+```bash
+./install.sh
+```
+
+Makefile shortcuts
+
+```bash
+make run       # preview using python
+make dry-run   # preview
+make apply     # move files
+make install   # copy wrapper to ~/.local/bin
+make docker-build
+make docker-run VOLUME="$HOME/Downloads:/data"
+```
+
 ## Notes
 
 - Existing files are not overwritten. If a name already exists, the moved file
@@ -92,6 +128,12 @@ python organizer.py ~/Downloads --dry-run
 - Hidden files and folders are skipped.
 - The script uses only Python's standard library, so there is nothing to
   install.
+
+- Files matching the categories `Pictures`, `Videos`, `Music`, `Documents`,
+  `Desktop`, and `Downloads` are moved to your user folders (for example
+  `~/Pictures`, `~/Videos`, `~/Music`, etc.) rather than creating those
+  category folders inside the target directory. The script is XDG-aware and
+  will respect `XDG_*_DIR` settings when available.
 
 ## Help
 

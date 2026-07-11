@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import os
 import shutil
 import argparse
@@ -33,6 +34,32 @@ BANNER = r"""
  \___/|_| \_\\____/_/   \_\_| \_|___/____|_____|_| \_\
                                                      -Drake
 """
+
+XDG_CATEGORY_MAP = {
+    "Pictures": "XDG_PICTURES_DIR",
+    "Videos": "XDG_VIDEOS_DIR",
+    "Music": "XDG_MUSIC_DIR",
+    "Documents": "XDG_DOCUMENTS_DIR",
+    "Downloads": "XDG_DOWNLOAD_DIR",
+    "Desktop": "XDG_DESKTOP_DIR",
+}
+
+
+def _resolve_xdg_dir(env_key: str, fallback: Path) -> Path:
+    val = os.environ.get(env_key)
+    if val:
+        val = val.strip().strip('"').replace('$HOME', str(Path.home()))
+        return Path(val).expanduser()
+
+    cfg = Path.home() / ".config" / "user-dirs.dirs"
+    if cfg.exists():
+        for line in cfg.read_text().splitlines():
+            if line.strip().startswith(env_key):
+                parts = line.split('=', 1)[1].strip().strip('"').replace('$HOME', str(Path.home()))
+                return Path(parts).expanduser()
+
+    return fallback
+
 
 
 def get_category(file_extension: str) -> str:
@@ -103,10 +130,20 @@ def organize_folder(target_dir: str, dry_run: bool = False) -> dict:
             continue
 
         category = get_category(get_file_extension(item))
-        dest_folder = target_path / category
+        name_lower = item.name.lower()
+        if name_lower.startswith('!') or name_lower.startswith('important') or 'important' in name_lower:
+            category = "Important"
+        if category == "Important":
+            dest_folder = Path.home() / "Important"
+        elif category in XDG_CATEGORY_MAP:
+            xdg_key = XDG_CATEGORY_MAP[category]
+            user_dir = _resolve_xdg_dir(xdg_key, Path.home() / category)
+            dest_folder = user_dir.resolve()
+        else:
+            dest_folder = target_path / category
 
         if not dry_run:
-            dest_folder.mkdir(exist_ok=True)
+            dest_folder.mkdir(parents=True, exist_ok=True)
 
         dest_file = dest_folder / item.name
 
